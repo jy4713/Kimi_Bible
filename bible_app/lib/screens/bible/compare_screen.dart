@@ -84,6 +84,7 @@ class CompareScreenState extends State<CompareScreen> {
     return buildCompareCopyText(
       bookName: bookName,
       chapter: cmp.chapter,
+      korean: strings.isKorean,
       sortedVerseNumbers: sorted,
       translations: translations,
     );
