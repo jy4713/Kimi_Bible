@@ -32,13 +32,26 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/bible/개역개정.bdb
-    - assets/bible/개역한글.bdb
-    - assets/bible/새번역.bdb
-    - assets/bible/NIV.bdb
-    - assets/bible/개역한글_Strong.sdb
-    - assets/bible/개역개정_Strong.sdb
+    - assets/bible/ESV.bdb
+    - assets/bible/KJV1769.bdb
     - assets/bible/KJV_Strong.sdb
+    - assets/bible/NAS2020.bdb
+    - assets/bible/NET.bdb
+    - assets/bible/NIV.bdb
+    - assets/bible/WEB.bdb
+    - assets/bible/개역개정.bdb
+    - assets/bible/개역개정_Strong.sdb
+    - assets/bible/개역한글.bdb
+    - assets/bible/개역한글_Strong.sdb
+    - assets/bible/바른성경.bdb
+    - assets/bible/새번역.bdb
+    - assets/bible/쉬운말성경.bdb
+    - assets/bible/쉬운성경.bdb
+    - assets/bible/쉬울말성경.bdb
+    - assets/bible/우리말성경.bdb
+    - assets/bible/킹흠정역.bdb
+    - assets/bible/현대어성경.bdb
+    - assets/bible/현대인의성경.bdb
     - assets/commentary/만나주석.cdb
     - assets/hymn/새찬송가.hdb
     - assets/hymn/새찬송가.cmp
