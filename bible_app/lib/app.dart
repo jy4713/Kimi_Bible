@@ -22,6 +22,19 @@ class BibleApp extends StatelessWidget {
       darkTheme =
           darkTheme.copyWith(scaffoldBackgroundColor: settings.customBgColor);
     }
+    // 사용자가 지정한 글자 색도 전역에 적용한다. 본문뿐 아니라 설정·메뉴 등
+    // 모든 화면의 텍스트가 따라가야 바탕색과 조합해 메뉴가 잘 보인다.
+    if (settings.customTextColor != null) {
+      final c = settings.customTextColor!;
+      theme = theme.copyWith(
+        textTheme: theme.textTheme.apply(bodyColor: c, displayColor: c),
+        colorScheme: theme.colorScheme.copyWith(onSurfaceVariant: c),
+      );
+      darkTheme = darkTheme.copyWith(
+        textTheme: darkTheme.textTheme.apply(bodyColor: c, displayColor: c),
+        colorScheme: darkTheme.colorScheme.copyWith(onSurfaceVariant: c),
+      );
+    }
 
     return MaterialApp(
       title: AppStrings(settings.appLanguage).appTitle,

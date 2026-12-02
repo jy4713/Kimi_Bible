@@ -362,7 +362,8 @@ class _VerseRowState extends State<_VerseRow> {
             )
           else
             TextSpan(text: seg.word, style: textStyle),
-          const TextSpan(text: ' '),
+          // 원문 구분자(공백/문장부호)를 그대로 삽입해 띄어쓰기를 유지한다.
+          if (seg.trailing.isNotEmpty) TextSpan(text: seg.trailing),
         ],
       ];
       bodySpan = TextSpan(children: spans);

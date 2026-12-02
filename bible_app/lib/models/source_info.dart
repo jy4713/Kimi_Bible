@@ -71,20 +71,17 @@ class SourceInfo {
 // ── Built-in sources that ship with the app ────────────────────────────────
 
 // Built-in sources that ship with the app.
-// Only the first four are enabled by default; the rest ship disabled so the
-// reader stays uncluttered, and the user can turn them on in Settings.
+// Only 개역개정 / 새번역 / NIV are enabled by default; the rest ship
+// disabled so the reader stays uncluttered, and the user can turn them on
+// in Settings. Removed translations (바른성경, 쉬운성경, 우리말성경,
+// 킹흠정역, 현대어성경, 현대인의성경, KJV1769, NET, WEB, ESV, NASB 2020)
+// no longer ship with the APK to keep the download small.
 final List<SourceInfo> kBuiltInBibles = [
   SourceInfo(
-      id: '개역한글_Strong',
-      name: '개역한글 Strong',
+      id: '개역개정',
+      name: '개역개정',
       type: SourceType.bible,
-      assetPath: 'assets/bible/개역한글_Strong.sdb',
-      isBuiltIn: true),
-  SourceInfo(
-      id: '개역개정_Strong',
-      name: '개역개정 Strong',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/개역개정_Strong.sdb',
+      assetPath: 'assets/bible/개역개정.bdb',
       isBuiltIn: true),
   SourceInfo(
       id: '새번역',
@@ -99,10 +96,10 @@ final List<SourceInfo> kBuiltInBibles = [
       assetPath: 'assets/bible/NIV.bdb',
       isBuiltIn: true),
   SourceInfo(
-      id: '개역개정',
-      name: '개역개정',
+      id: '개역개정_Strong',
+      name: '개역개정 Strong',
       type: SourceType.bible,
-      assetPath: 'assets/bible/개역개정.bdb',
+      assetPath: 'assets/bible/개역개정_Strong.sdb',
       isBuiltIn: true,
       isEnabled: false),
   SourceInfo(
@@ -113,96 +110,17 @@ final List<SourceInfo> kBuiltInBibles = [
       isBuiltIn: true,
       isEnabled: false),
   SourceInfo(
-      id: '바른성경',
-      name: '바른성경',
+      id: '개역한글_Strong',
+      name: '개역한글 Strong',
       type: SourceType.bible,
-      assetPath: 'assets/bible/바른성경.bdb',
+      assetPath: 'assets/bible/개역한글_Strong.sdb',
       isBuiltIn: true,
       isEnabled: false),
-  SourceInfo(
-      id: '쉬운성경',
-      name: '쉬운성경',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/쉬운성경.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: '쉬운말성경',
-      name: '쉬운말성경',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/쉬운말성경.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: '우리말성경',
-      name: '우리말성경',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/우리말성경.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: '킹흠정역',
-      name: '킹흠정역(KJV)',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/킹흠정역.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: '현대인의성경',
-      name: '현대인의성경',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/현대인의성경.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: '현대어성경',
-      name: '현대어성경',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/현대어성경.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: 'KJV1769',
-      name: 'KJV (1769)',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/KJV1769.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: 'NET',
-      name: 'NET Bible',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/NET.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: 'WEB',
-      name: 'WEB',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/WEB.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  // Strong's-numbered texts: words carry <WHxxxx>/<WGxxxx> markers that are
-  // hidden in display but power tap-for-definition lookup.
   SourceInfo(
       id: 'KJV_Strong',
       name: 'KJV (Strong)',
       type: SourceType.bible,
       assetPath: 'assets/bible/KJV_Strong.sdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: 'ESV',
-      name: 'ESV',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/ESV.bdb',
-      isBuiltIn: true,
-      isEnabled: false),
-  SourceInfo(
-      id: 'NAS2020',
-      name: 'NASB 2020',
-      type: SourceType.bible,
-      assetPath: 'assets/bible/NAS2020.bdb',
       isBuiltIn: true,
       isEnabled: false),
 ];

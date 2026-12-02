@@ -33,16 +33,41 @@ class Verse {
 
   /// Splits [rawText] into word segments paired with their Strong's code
   /// (null for trailing punctuation/words without a marker).
+  ///
+  /// Each segment keeps [WordSegment.trailing]: the original separator that
+  /// followed it in [rawText] (usually a space). Re-inserting the separators
+  /// verbatim — instead of a space after every word — preserves the source
+  /// spacing: aligned DBs keep '그때에' glued while whole-word DBs keep their
+  /// normal spaces.
   List<WordSegment> strongSegments() {
     final result = <WordSegment>[];
     var index = 0;
     for (final m in _strongRe.allMatches(rawText)) {
-      final word = _stripHtml(rawText.substring(index, m.start)).trim();
-      if (word.isNotEmpty) result.add(WordSegment(word, m.group(1)));
+      final chunk = _stripHtml(rawText.substring(index, m.start));
+      final word = chunk.trimLeft();
+      final sep = chunk.substring(0, chunk.length - word.length);
+      if (result.isNotEmpty && sep.isNotEmpty) {
+        final last = result.last;
+        result[result.length - 1] =
+            WordSegment(last.word, last.strongCode, sep);
+      }
+      if (word.isNotEmpty) {
+        result.add(WordSegment(word, m.group(1)));
+      } else if (result.isNotEmpty && result.last.strongCode == null) {
+        // 연속 태그(빈 칸)의 코드는 앞 단어에 합친다.
+        final last = result.last;
+        result[result.length - 1] =
+            WordSegment(last.word, last.strongCode ?? m.group(1), last.trailing);
+      }
       index = m.end;
     }
-    final rest = _stripHtml(rawText.substring(index)).trim();
-    if (rest.isNotEmpty) result.add(WordSegment(rest, null));
+    final tail = _stripHtml(rawText.substring(index));
+    if (result.isNotEmpty) {
+      final last = result.last;
+      result[result.length - 1] = WordSegment(last.word, last.strongCode, tail);
+    } else if (tail.trim().isNotEmpty) {
+      result.add(WordSegment(tail.trim(), null));
+    }
     return result;
   }
 
@@ -60,9 +85,11 @@ class Verse {
   }
 }
 
-/// A single word together with its optional Strong's dictionary code.
+/// A single word together with its optional Strong's dictionary code and the
+/// original separator that followed it in the verse text.
 class WordSegment {
   final String word;
   final String? strongCode; // e.g. 'H7225' (Hebrew) or 'G430' (Greek)
-  const WordSegment(this.word, this.strongCode);
+  final String trailing; // 원문에서 이 단어 뒤에 오던 구분자 (보통 공백)
+  const WordSegment(this.word, this.strongCode, [this.trailing = '']);
 }

@@ -34,7 +34,12 @@ class _SettingsBody extends StatelessWidget {
     final settings = context.watch<SettingsProvider>();
     final strings = AppStrings(settings.appLanguage);
 
-    return ListView(
+    // dense + compact: 메뉴 항목 간 세로 간격을 줄여 한 화면에 더 많이 보이게 한다.
+    return Theme(
+      data: Theme.of(context).copyWith(visualDensity: VisualDensity.compact),
+      child: ListTileTheme(
+        dense: true,
+        child: ListView(
       children: [
         // ── 보기 / 언어 ───────────────────────────────────────────────────
         _SectionHeader(strings.appearance),
@@ -322,6 +327,8 @@ class _SettingsBody extends StatelessWidget {
           ),
         ),
       ],
+        ),
+      ),
     );
   }
 

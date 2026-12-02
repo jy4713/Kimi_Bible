@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
@@ -25,24 +26,34 @@ class DatabaseHelper {
   }
 
   /// Copies an asset to the documents directory if not already there (native only).
-  /// Re-copies when the bundled asset was updated (size differs) so app updates
-  /// ship refreshed DBs instead of silently keeping a stale copy from the
-  /// previous install.
+  ///
+  /// The destination file name embeds a content hash of the bundled asset, so
+  /// ANY content change — even one that keeps the exact same file size — is
+  /// picked up and the refreshed DB is re-copied (app updates ship updated
+  /// DBs instead of silently keeping a stale copy). The hash is FNV-1a 32-bit:
+  /// 25ish assets make collisions negligible, and a wrong reuse would only
+  /// ever mean reading an unchanged DB anyway.
   /// Returns the absolute file path.
   Future<String> ensureAsset(String assetPath) async {
     final dir = await _dbDir();
-    final fileName = p.basename(assetPath);
-    final destPath = p.join(dir, fileName);
-    final dest = File(destPath);
-
     final ByteData data = await rootBundle.load(assetPath);
     final bytes = data.buffer.asUint8List();
-
-    if (dest.existsSync() && await dest.length() == bytes.length) {
+    final destPath = p.join(dir, _hashedName(p.basename(assetPath), bytes));
+    final dest = File(destPath);
+    if (dest.existsSync()) {
       return destPath;
     }
     await dest.writeAsBytes(bytes, flush: true);
     return destPath;
+  }
+
+  static String _hashedName(String fileName, Uint8List bytes) {
+    var h = 0x811c9dc5;
+    for (final b in bytes) {
+      h ^= b;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return '$fileName.${h.toRadixString(16).padLeft(8, '0')}';
   }
 
   /// Opens (or returns cached) database at [filePath].
@@ -66,11 +77,16 @@ class DatabaseHelper {
     return open(path);
   }
 
+  /// 웹용 에셋 DB 세대. 내장 DB 내용을 변경해 배포할 때마다 이 값을 올린다.
+  /// OPFS에 저장된 옛 DB 파일명과 달라져 자동으로 새 DB가 기록된다.
+  static const _kWebAssetDbGeneration = 'v2';
+
   Future<Database> _openAssetWeb(String assetPath) async {
     final fileName = p.basename(assetPath);
     // sqflite_common_ffi_web uses a virtual FS where any relative path works;
     // getDatabasesPath() is unsupported (null) on web.
-    final filePath = p.posix.join('bible_db', fileName);
+    final filePath =
+        p.posix.join('bible_db', _kWebAssetDbGeneration, fileName);
 
     if (_cache.containsKey(filePath) && (_cache[filePath]?.isOpen ?? false)) {
       return _cache[filePath]!;

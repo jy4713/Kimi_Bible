@@ -53,8 +53,7 @@ String buildCompareCopyText({
   required List<int> sortedVerseNumbers,
   required List<({String name, Map<int, String> byVerse})> translations,
 }) {
-  final b = StringBuffer(
-      korean ? '$bookName ${chapter}장' : '$bookName $chapter');
+  final b = StringBuffer(korean ? '$bookName $chapter장' : '$bookName $chapter');
   b.write(' [${translations.map((t) => t.name).join(', ')}]');
   for (final n in sortedVerseNumbers) {
     for (final t in translations) {
